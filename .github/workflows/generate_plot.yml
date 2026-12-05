@@ -11,10 +11,6 @@ jobs:
   generate-plot:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: "Lab 5"
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,18 +21,21 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install matplotlib
 
       - name: Generate requirements file
-        run: pip freeze > requirements.txt
+        run: pip freeze > "Lab 5/requirements.txt"
 
       - name: Run Python program
-        run: python Lab5_AHissong-1.py
+        run: |
+          cd "Lab 5"
+          python Lab5_AHissong-1.py
 
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ohio_unemployment.png requirements.txt
+          git add "Lab 5/ohio_unemployment.png"
+          git add "Lab 5/requirements.txt"
           git diff --cached --quiet || git commit -m "Generate Ohio unemployment plot"
           git push
