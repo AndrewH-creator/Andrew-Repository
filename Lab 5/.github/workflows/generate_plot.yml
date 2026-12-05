@@ -27,7 +27,7 @@ jobs:
         run: pip freeze > requirements.txt
 
       - name: Run Python program
-        run: python Lab16_AHissong-1.py
+        run: python Lab5_AHissong-1.py
 
       - name: Commit generated files
         run: |
